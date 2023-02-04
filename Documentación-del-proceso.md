@@ -32,16 +32,22 @@
 Para la lectura del dataset se hizo necesario el uso del repositorio del programador **Toshiyuki Takahashi**, también conocido como “tototoshi”, el repositorio antes mencionado es llamado _**scala-csv**_. Para comenzar con la lectura del dataset fue necesario el importar la librería del repositorio scala-csv al archivo SBT del programa. 
 
 Importación en el **SBT**.
-
-`libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10"`
-
+```Scala
+libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10"
+```
 Código usado para la lectura.
-
-`val reader = CSVReader.open(new File("<ruta>\\movie_dataset.csv"))` <- El valor "reader" almacena la información del CSV, el comando "`CSVReader.open`" abre el archivo en la ubicación deseada
-
-  `val data = reader.allWithHeaders()` <- el valor "data" lee todos los datos de un archivo y los almacena
-
-  `reader.close()` <- se cierra el archivo previamente abierto
+```Scala
+val reader = CSVReader.open(new File("<ruta>\\movie_dataset.csv"))
+```
+El valor "reader" almacena la información del CSV, el comando "`CSVReader.open`" abre el archivo en la ubicación deseada
+```Scala
+  val data = reader.allWithHeaders()
+```
+El valor "data" lee todos los datos de un archivo y los almacena
+```Scala
+  reader.close()
+```
+Se cierra el archivo previamente abierto
 
 ## Análisis exploratorio 
 
