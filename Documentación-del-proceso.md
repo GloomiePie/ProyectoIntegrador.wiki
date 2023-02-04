@@ -47,7 +47,7 @@ Código usado para la lectura.
 
 ### Columnas numéricas
 
-Para las columnas numéricas se hizo un análisis numérico, mínimo, máximo y promedio, el análisis de todas las columnas numéricas esta disponible en el programa [Análisis Numérico](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/AnalisisNumerico.scala)
+Para las columnas numéricas se hizo un análisis numérico, mínimo, máximo y promedio, el análisis de todas las columnas numéricas esta disponible en el programa [Análisis Numérico](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/AnalisisNumerico.scala).
 
 Ejemplo con la columna "_**budget**_".
 
@@ -60,4 +60,21 @@ Procesos
 `presupuesto.minBy(x => x.toInt)` <- la función `.minBy(x => x.toInt)` primero transforma en enteros los valores procesados, una vez procesados saca el valor más bajo que encuentre.
 
 `presupuesto.map(x => x.toDouble).sum/ presupuesto.size)` <- primero mapea los valores para transformarlos en números reales, después los suma a todos con el comando `.sum`, una vez sumados los divide con el tamaño de la lista, para sacar el tamaño se usa `.size`
+
+### Columnas no numéricas
+
+Para las columnas no numéricas, excluyendo las de tipo Json, se opto por usar la distribución de frecuencias, el análisis de las columnas no numéricas esta disponible en el programa [Main3](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/Main3.scala).
+
+Ejemplo con la columna "_**genres**_".
+
+`val generoMax = generos.groupBy(x => x).toList.maxBy(_._2.size)._2.size` <- primero se los agrupa con `groupBy(x => x)` que devuelve un mapa con clave -> valor, se transforma en una lista con `.toList`. Finalmente, se utiliza la función maxBy para encontrar el grupo con la mayor cantidad de valores y se devuelve su tamaño con ._2.size.
+
+`val nomGeneroMax = generos.groupBy(x => x).toList.maxBy(_._2.size)._1` <- su funcionamiento es el mismo que el código de arriba, en lo único que varía es que al final envés de la cantidad de datos, se pide el nombre del valor más alto.
+
+`val generoMin = generos.groupBy(x => x).toList.minBy(_._2.size)._2.size` <- Igual que el primer código lo que varía es el valor, envés de ser el máximo, es el mínimo.
+
+`val nomGeneroMin = generos.groupBy(x => x).toList.minBy(_._2.size)._1` 
+
+
+
 
