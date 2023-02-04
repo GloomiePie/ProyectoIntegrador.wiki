@@ -1,4 +1,4 @@
-# Tabla de datos
+## Tabla de datos - Descripción de los datos
 
 |Nombre de la columna| Tipo | Propósito | Observaciones|
 |--------------------|------|-----------|--------------|
@@ -26,4 +26,38 @@
 |cast                |String| Indica los actores principales que participaron en la película| Muchas películas usan actores reconocidos como estrategia de marketing|
 |crew                |String => Json  | Muestra a todos los involucrados en la creación de la película||
 |director            |String| Indica la persona encargada de dirigir la película||
+
+## Lectura del CSV
+
+Para la lectura del dataset se hizo necesario el uso del repositorio del programador **Toshiyuki Takahashi**, también conocido como “tototoshi”, el repositorio antes mencionado es llamado _**scala-csv**_. Para comenzar con la lectura del dataset fue necesario el importar la librería del repositorio scala-csv al archivo SBT del programa. 
+
+Importación en el **SBT**.
+
+`libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10"`
+
+Código usado para la lectura.
+
+`val reader = CSVReader.open(new File("<ruta>\\movie_dataset.csv"))` <- El valor "reader" almacena la información del CSV, el comando "`CSVReader.open`" abre el archivo en la ubicación deseada
+
+  `val data = reader.allWithHeaders()` <- el valor "data" lee todos los datos de un archivo y los almacena
+
+  `reader.close()` <- se cierra el archivo previamente abierto
+
+## Análisis exploratorio 
+
+### Columnas numéricas
+
+Para las columnas numéricas se hizo un análisis numérico, mínimo, máximo y promedio, el análisis de todas las columnas numéricas esta disponible en el programa [Análisis Numérico](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/AnalisisNumerico.scala)
+
+Ejemplo con la columna "_**budget**_".
+
+`val presupuesto = data.flatMap(elem => elem.get("budget"))` <- se define el valor donde se va a almacenar la información de la columna, con `data.flatMap(elem => elem.get("budget"))` se define la columna que se quiere procesar, devuelve una lista de valores opcionales que adentro tiene cadenas, para evitar esto se usa `.flatMap`, esto devuelve una lista de cadenas.
+
+Procesos
+
+`presupuesto.maxBy(x => x.toInt)` <- la función `.maxBy(x => x.toInt)` primero transforma en enteros los valores procesados, una vez procesados saca el valor más alto que encuentre.
+
+`presupuesto.minBy(x => x.toInt)` <- la función `.minBy(x => x.toInt)` primero transforma en enteros los valores procesados, una vez procesados saca el valor más bajo que encuentre.
+
+`presupuesto.map(x => x.toDouble).sum/ presupuesto.size)` <- primero mapea los valores para transformarlos en números reales, después los suma a todos con el comando `.sum`, una vez sumados los divide con el tamaño de la lista, para sacar el tamaño se usa `.size`
 
