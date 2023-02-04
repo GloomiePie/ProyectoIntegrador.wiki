@@ -91,5 +91,8 @@ Igual que el primer código lo que varía es el valor, envés de ser el máximo,
 val nomGeneroMin = generos.groupBy(x => x).toList.minBy(_._2.size)._1 
 ```
 
+## Limpieza de la columna _crew_
+
+
 
 
