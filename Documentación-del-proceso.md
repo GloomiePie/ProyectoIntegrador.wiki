@@ -139,7 +139,7 @@ def replacePattern4(original: String, pattern: Regex): String = {
 
 El proceso es sencillo, primero se declaran valores que contengan los patrones `val pattern1 = "(\\s\"(.*?)\",)".r`, patrón 1, `val pattern2 = "([a-z]\\s\"(.*?)\"\\s*[A-Z])".r`, patrón 2, `val pattern3 = "(:\\s'\"(.*?)',)".r`, patrón 3. Se crea una función que acepta una cadena y una expresión regular, dentro de esta función el archivo CSV va a pasar múltiples veces por los patrones para limpiarla. una vez procesada y limpiada se devuelve el valor procesado. 
 
-El programa con la solución lista esta [aquí](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/LimpiezaCrew.scala)
+El programa con la solución lista esta [aquí](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/LimpiezaCrew.scala).
 
 ## Trabajo con base de datos
 
