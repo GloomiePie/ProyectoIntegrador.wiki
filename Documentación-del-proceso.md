@@ -99,6 +99,54 @@ val nomGeneroMin = generos.groupBy(x => x).toList.minBy(_._2.size)._1
 
 ## Limpieza de la columna _crew_
 
+Para la lectura y procesos de datos tipo **_Json_**, se hizo uso de la librería [play-json](https://github.com/playframework/play-json), una vez agregada la librería en el archivo **_SBT_** se procedió a limpiar la columna "crew".
+
+Al tratar de procesar la columna la librería no podía procesarla por su formato que no acepta la librería. A pesar de ser parecida al formato estándar de Json, no es el mismo, todas los datos envés de empezar con comillas dobles (") empieza con comillas simples ('), además de este problema había otros, generalmente en el apartado 'name', donde dentro del valor contenía comillas dobles o comillas simples.
+
+Se logró encontrar 3 patrones diferentes.
+
+El primero donde contenía comilla simple dentro del valor, el segundo donde contenía comillas dobles dentro del valor y el tercero que contiene comillas simples dentro del valor.
+
+Para esto tuvimos que modificar toda la columna usando los diferentes patrones para que cambien esos datos Json.
+
+Ejemplo-primer patrón: `'name': "Mónica O'Brien"`
+
+Ejemplo-segundo patrón: `'name': 'Mark "Tubby" Taylor'`
+
+Ejemplo-tercer patrón: `'name': '"Weird Al" Yankovic'`
+
+Proceso
+
+```Scala
+  val pattern1 = "(\\s\"(.*?)\",)".r
+  val pattern2 = "([a-z]\\s\"(.*?)\"\\s*[A-Z])".r
+  val pattern3 = "(:\\s'\"(.*?)',)".r
+
+def replacePattern4(original: String, pattern: Regex): String = {
+    var txtOr = original
+    for (m <- pattern.findAllIn(original)) {
+      if (pattern == pattern2) {
+        txtOr = txtOr.replace(m, m.replace("\"", "-u0022"))
+      } else if (pattern == pattern1) {
+        txtOr = txtOr.replace(m, m.replace("'", "-u0027"))
+      } else if (pattern == pattern3) {
+        txtOr = txtOr.replace(m, m.replace("\"", "-u0022"))
+      }
+    }
+    txtOr
+  }
+```
+
+El proceso es sencillo, primero se declaran valores que contengan los patrones `val pattern1 = "(\\s\"(.*?)\",)".r`, patrón 1, `val pattern2 = "([a-z]\\s\"(.*?)\"\\s*[A-Z])".r`, patrón 2, `val pattern3 = "(:\\s'\"(.*?)',)".r`, patrón 3. Se crea una función que acepta una cadena y una expresión regular, dentro de esta función el archivo CSV va a pasar múltiples veces por los patrones para limpiarla. una vez procesada y limpiada se devuelve el valor procesado. 
+
+El programa con la solución lista esta [aquí](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/LimpiezaCrew.scala)
+
+## Trabajo con base de datos
+
+
+
+
+
 
 
 
