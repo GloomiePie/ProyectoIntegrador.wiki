@@ -245,6 +245,7 @@ generos.map(elem =>
 
 En el apartado de `|(${elem._1}, ${elem._2})` se envía la información anteriormente procesada, en el caso de `elem._1` obtiene el id de la columna, por otro lado la sentencia `elem._2` obtiene el nombre de la columna.
 
+El programa con la solución esta [aquí](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/SentenciasInsertInto.scala).
 
 
 
