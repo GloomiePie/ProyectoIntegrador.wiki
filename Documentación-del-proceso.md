@@ -139,9 +139,34 @@ def replacePattern4(original: String, pattern: Regex): String = {
 
 El proceso es sencillo, primero se declaran valores que contengan los patrones `val pattern1 = "(\\s\"(.*?)\",)".r`, patrón 1, `val pattern2 = "([a-z]\\s\"(.*?)\"\\s*[A-Z])".r`, patrón 2, `val pattern3 = "(:\\s'\"(.*?)',)".r`, patrón 3. Se crea una función que acepta una cadena y una expresión regular, dentro de esta función el archivo CSV va a pasar múltiples veces por los patrones para limpiarla. una vez procesada y limpiada se devuelve el valor procesado. 
 
+Importación de la librería al archivo **SBT**.
+```Scala
+libraryDependencies += "com.typesafe.play" %% "play-json" % "2.9.3"
+```
+
+
 El programa con la solución lista esta [aquí](https://github.com/GloomiePie/ProyectoIntegrador/blob/main/LimpiezaCrew.scala).
 
 ## Trabajo con base de datos
+
+Para la conexión y la inserción de datos hacia la base de datos fue necesario utilizar la librería [ScalikeJDBC](https://github.com/scalikejdbc/scalikejdbc).
+
+Una vez procesados y limpiados los datos su inserción fue sencilla, pero primero es necesario hacer la conexión con la base de datos deseada.
+
+Ejemplo de conexión.
+
+```Scala
+ Class.forName("com.mysql.cj.jdbc.Driver")
+ ConnectionPool.singleton("jdbc:mysql://localhost:3306/<nombre_baseDeDatos>", "root", "<contraseña>")
+ implicit val session: DBSession = AutoSession
+```
+
+El comando `Class.forName("com.mysql.cj.jdbc.Driver")` se encarga de cargar el controlador de la base de datos en la memoria. Esto es necesario ya que más adelante se establece la conexión con la base de datos con el comando `ConnectionPool.singleton("jdbc:mysql://localhost:3306/<nombre_baseDeDatos>", "root", "<contraseña>")`. Una vez establecido la conexión se declara un valor implícito llamado "session" que es de tipo "DBSession". `DBSession` es una clase en el framework de acceso a bases de datos **_Scala Active Record_** que representa una sesión de base de datos. `AutoSession` es una clase que proporciona una sesión de base de datos automática para una transacción, lo que significa que no se requiere gestionar manualmente la apertura y cierre de la sesión.
+
+### Inserción de datos en una base de datos
+
+
+
 
 
 
