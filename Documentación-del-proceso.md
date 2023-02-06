@@ -96,6 +96,29 @@ Igual que el primer código lo que varía es el valor, envés de ser el máximo,
 ```Scala
 val nomGeneroMin = generos.groupBy(x => x).toList.minBy(_._2.size)._1 
 ```
+## Gráficos generados
+
+### Columnas numéricas
+
+Gráfico de budget
+
+![budget](https://user-images.githubusercontent.com/92599790/216864658-74a135a6-62b8-4ef4-8d82-077ec2c63047.png)
+
+Gráfico de popularity
+
+![popularity](https://user-images.githubusercontent.com/92599790/216864683-4b059346-2a0c-4e42-be59-dfc7863bb98e.png)
+
+Gráfico de revenue
+
+![revenue](https://user-images.githubusercontent.com/92599790/216864697-00f7a24a-0b80-4b8b-afd8-77b7ed161456.png)
+
+Gráfico de vote_average
+
+![vote_average](https://user-images.githubusercontent.com/92599790/216864708-edda4f84-1a01-4cc8-9efc-b4c34c1262b2.png)
+
+Gráfico de vote_count
+
+![vote_count](https://user-images.githubusercontent.com/92599790/216864723-3004fada-51a4-4a7b-841d-ddeb1275d392.png)
 
 ## Limpieza de la columna _crew_
 
@@ -163,10 +186,46 @@ Ejemplo de conexión.
 
 El comando `Class.forName("com.mysql.cj.jdbc.Driver")` se encarga de cargar el controlador de la base de datos en la memoria. Esto es necesario ya que más adelante se establece la conexión con la base de datos con el comando `ConnectionPool.singleton("jdbc:mysql://localhost:3306/<nombre_baseDeDatos>", "root", "<contraseña>")`. Una vez establecido la conexión se declara un valor implícito llamado "session" que es de tipo "DBSession". `DBSession` es una clase en el framework de acceso a bases de datos **_Scala Active Record_** que representa una sesión de base de datos. `AutoSession` es una clase que proporciona una sesión de base de datos automática para una transacción, lo que significa que no se requiere gestionar manualmente la apertura y cierre de la sesión.
 
-### Inserción de datos en una base de datos
+### Creación de las tablas e inserción de los datos
 
+Para la creación de la base de datos y las tablas se hizo de manera "manual", es decir, se utilizó el _workbench_ de MySQL y dentro de la base de datos se hizo sentencias SQL para crear tanto la base de datos con las tablas que esta posee.
 
+Para la inserción de datos, primero se mapea la columna a insertar, se trabaja con los datos que se desea ingresar, por último se filtra aquellas filas que no estén vacías. 
 
+Se trabajo con la misma librería mencionada anteriormente, [ScalikeJDBC](https://github.com/scalikejdbc/scalikejdbc), y se emplea sentencias SQL combinada con un poco de programación funcional.
+
+Ejemplo.
+
+```Scala
+ generos = data
+    .map(elem => (elem("id"), elem("genres").replace("Science Fiction", "Science_Fiction")))
+    .filter(_._2.nonEmpty)
+    .map(x => (x._1, x._2.split(" ")))
+    .flatMap(x => x._2.map((x._1, _)))
+    .map(x => (x._1.toInt, x._2))
+    .sortBy(_._1)
+```
+
+Como se explico anteriormente se mapea los datos con los que se quiere trabajar, `.map(elem => (elem("id"), elem("genres")`, se filtra aquellas columnas que no estén vacías con el comando `.filter(_._2.nonEmpty)`.El comando `map(x => (x._1, x._2.split(" ")))` toma una tupla `(x._1, x._2)` y devuelve otra tupla con el primer elemento `x._1` y el segundo elemento es una matriz de **_strings_**, o cadenas, obtenida a partir de la separación de `x._2` por espacios.
+
+El siguiente comando, `flatMap(x => x._2.map((x._1, _)))`, toma cada tupla resultante del paso anterior y devuelve una serie de tuplas con el primer elemento `x._1` y el segundo elemento es cada una de las palabras en `x._2`. `map(x => (x._1.toInt, x._2))` convierte el primer elemento de cada tupla a un entero y deja el segundo elemento sin cambios.
+
+Por ultimo `sortBy(_._1)` ordena las tuplas resultantes por el primer elemento (el número entero) en orden ascendente.
+
+Una vez procesados los datos a insertar se envía esta información a una sentencia SQl desde el programa Scala.
+
+```Scala
+generos.map(elem =>
+    sql"""
+         |INSERT INTO genres(idMovie, name)
+         |VALUES
+         |(${elem._1}, ${elem._2})
+               """.stripMargin
+      .update
+      .apply())
+```
+
+En el apartado de `|(${elem._1}, ${elem._2})` se envía la información anteriormente procesada, en el caso de `elem._1` obtiene el id de la columna, por otro lado la sentencia `elem._2` obtiene el nombre de la columna.
 
 
 
