@@ -120,6 +120,24 @@ Gráfico de vote_count
 
 ![vote_count](https://user-images.githubusercontent.com/92599790/216864723-3004fada-51a4-4a7b-841d-ddeb1275d392.png)
 
+### Columnas no numéricas
+
+Gráfico de años_lanzamiento
+
+![añosLanzamiento](https://user-images.githubusercontent.com/92599790/216869095-2329f618-f6e8-43a0-85a1-7731d6955f06.png)
+
+Gráfico de genres
+
+![genero](https://user-images.githubusercontent.com/92599790/216869127-abd37170-e0b0-41db-bd3c-58b6f59722c5.png)
+
+Gráfico de languages
+
+![lenguages](https://user-images.githubusercontent.com/92599790/216869200-5a2b4217-1f9e-41ee-923b-69035cd3ca4b.png)
+
+Gráfico de status
+
+![status](https://user-images.githubusercontent.com/92599790/216869252-a3f87ade-1890-4cfe-a36e-757c46f21104.png)
+
 ## Limpieza de la columna _crew_
 
 Para la lectura y procesos de datos tipo **_Json_**, se hizo uso de la librería [play-json](https://github.com/playframework/play-json), una vez agregada la librería en el archivo **_SBT_** se procedió a limpiar la columna "crew".
