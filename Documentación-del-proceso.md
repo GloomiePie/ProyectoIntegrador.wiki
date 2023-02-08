@@ -102,15 +102,16 @@ val nomGeneroMin = generos.groupBy(x => x).toList.minBy(_._2.size)._1
 
 Gráfico de budget
 
-![budget](https://user-images.githubusercontent.com/92599790/216864658-74a135a6-62b8-4ef4-8d82-077ec2c63047.png)
+![budget](https://user-images.githubusercontent.com/92599790/217418351-8d68b058-1061-49e7-aedd-ae4dbd93b9cd.png)
 
 Gráfico de popularity
 
-![popularity](https://user-images.githubusercontent.com/92599790/216864683-4b059346-2a0c-4e42-be59-dfc7863bb98e.png)
+![popularity](https://user-images.githubusercontent.com/92599790/216864683-4b059346-2a0c-4e42-be59-dfc7863bb
+98e.png)
 
 Gráfico de revenue
 
-![revenue](https://user-images.githubusercontent.com/92599790/216864697-00f7a24a-0b80-4b8b-afd8-77b7ed161456.png)
+![revenue](https://user-images.githubusercontent.com/92599790/217418397-7a1398b7-8175-493b-8be8-3043c168e7fe.png)
 
 Gráfico de vote_average
 
