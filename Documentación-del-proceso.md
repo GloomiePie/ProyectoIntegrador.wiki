@@ -106,8 +106,7 @@ Gráfico de budget
 
 Gráfico de popularity
 
-![popularity](https://user-images.githubusercontent.com/92599790/216864683-4b059346-2a0c-4e42-be59-dfc7863bb
-98e.png)
+![popularity](https://user-images.githubusercontent.com/92599790/218203213-08b6ef15-988b-436a-8bd4-f4a4717a5329.png)
 
 Gráfico de revenue
 
