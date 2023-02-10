@@ -4,28 +4,28 @@
 |--------------------|------|-----------|--------------|
 |index               |String => Int| Ordena la lista de manera numérica|  |
 |budget              |String => Int| Muestra el presupuesto de la película||
-|genres              |String| Muestra los géneros que tiene la película||
-|homepage            |String| Indica la URL de la película| La mayoría de las URL proporcionadas ya no funcionan|
+|genres              |String| Muestra los géneros que tiene la película| Existen datos NULOS|
+|homepage            |String| Indica la URL de la película| La mayoría de las URL proporcionadas ya no funcionan y existen datos NULOS|
 |id                  |String => Int| Indica la identificación de la película||
-|keywords            |String| Muestra las palabras clave de la película||
+|keywords            |String| Muestra las palabras clave de la película| Existen datos NULOS|
 |original_languaje   |String| Muestra el idioma original de la película||
 |original_title      |String| Muestra el título original de la película||
 |overview            |String| Resume la película||
 |popularity          |String => Int| Muestra la popularidad alcanzada||
-|production_companies|String => Json  | Muestra las compañías que produjeron la película| Primera vez que se ve el formato Json|
-|production_countries|String => Json  | Muestra en que países se realizó la película||
+|production_companies|String => Json  | Muestra las compañías que produjeron la película| Formato de Tipo Json y existen campos vacios|
+|production_countries|String => Json  | Muestra en que países se realizó la película| Formato de Tipo Json y existen campos vacios|
 |release_date        |String => Date | Indica la fecha y hora de publicación de la película| La mayoría de las películas se publicaron a la misma hora, 00:00:00|
 |revenue             |String => Int| Muestra las ganancias totales recaudadas por la película||
 |runtime             |String => Int| Indica cuanto dura, en minutos, la película||
-|spoken_languajes    |String => Json  | Indica los idiomas que esta disponible la película||
+|spoken_languajes    |String => Json  | Indica los idiomas que esta disponible la película| Formato de Tipo Json y existen campos vacios|
 |status              |String| Indica el estado de la película, si esta en producción, lanzada o cancelada| Algunas películas han sido canceladas por falta de presupuesto|
-|tagline             |String| Muestra el eslogan utilizado para la película||
+|tagline             |String| Muestra el eslogan utilizado para la película| Existen datos NULOS|
 |title               |String| Muestra el título final de la película| Muchas películas se quedaron con el título original|
 |vote_average        |String => Double| Muestra la puntuación promedio obtenido por la película||
-|vote_count          |String => Int| Indica el total de puntuaciones||
-|cast                |String| Indica los actores principales que participaron en la película| Muchas películas usan actores reconocidos como estrategia de marketing|
-|crew                |String => Json  | Muestra a todos los involucrados en la creación de la película||
-|director            |String| Indica la persona encargada de dirigir la película||
+|vote_count          |String => Int| Indica el total de puntuaciones| |
+|cast                |String| Indica los actores principales que participaron en la película| Muchas películas usan actores reconocidos como estrategia de marketing y nn varias peliculas no se posee un "Cast"|
+|crew                |String => Json  | Muestra a todos los involucrados en la creación de la película|Formato de Tipo Json, el cual tiene una peculiaridad con sus caracteres especialmente en el apartado de "name" que no permiten la lectura del Json de una forma correcta|
+|director            |String| Indica la persona encargada de dirigir la película| En una gran minoría de peliculas no se tiene registro de un director|
 
 ## Lectura del CSV
 
